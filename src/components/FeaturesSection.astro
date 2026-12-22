@@ -1,0 +1,46 @@
+---
+import FeaturesExplorer from "./FeaturesExplorer";
+---
+
+<section id="features" class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Interactive Platform Capabilities</p>
+      <h2>Key Features</h2>
+      <p class="section-subtitle">
+        Explore how ESPACIO serves both space seekers and venue administrators, and test
+        a live reservation workflow powered by an Astro React island.
+      </p>
+    </div>
+
+    <FeaturesExplorer client:visible />
+  </div>
+</section>
+
+<style>
+  .section-header {
+    max-width: 62ch;
+    margin-bottom: 2.25rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header h2 {
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .section-subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+</style>
