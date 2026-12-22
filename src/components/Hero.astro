@@ -1,0 +1,206 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description: string;
+  primaryCtaLabel?: string;
+  primaryCtaHref?: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaHref?: string;
+}
+
+const {
+  eyebrow = "Space Management & Rental Platform",
+  title,
+  description,
+  primaryCtaLabel = "Explore Platform",
+  primaryCtaHref = "#caracteristicas",
+  secondaryCtaLabel = "View Architecture",
+  secondaryCtaHref = "#tecnologias",
+} = Astro.props;
+---
+
+<section id="top" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      {eyebrow && <p class="hero-eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      <p class="hero-description">{description}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={primaryCtaHref}>{primaryCtaLabel}</a>
+        <a class="btn btn-secondary" href={secondaryCtaHref}>
+          {secondaryCtaLabel}
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <slot name="visual">
+        <div class="mockup-card" aria-label="ESPACIO platform preview">
+          <div class="mockup-header">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="mockup-url">espacio.cloud/dashboard</span>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-stat">
+              <span class="stat-label">Active Spaces</span>
+              <strong class="stat-value">128</strong>
+            </div>
+            <div class="mockup-stat">
+              <span class="stat-label">Monthly Bookings</span>
+              <strong class="stat-value">1,420</strong>
+            </div>
+            <div class="mockup-list">
+              <div class="mockup-row">
+                <span>Auditorio Central A</span>
+                <span class="badge">Available</span>
+              </div>
+              <div class="mockup-row">
+                <span>Coworking Hub North</span>
+                <span class="badge">Booked</span>
+              </div>
+              <div class="mockup-row">
+                <span>Innovation Lab 302</span>
+                <span class="badge">Available</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </slot>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: 5rem 4.5rem;
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-description {
+    color: var(--text-muted);
+    font-size: 1.08rem;
+    max-width: 54ch;
+    margin-bottom: 2rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+  }
+
+  .mockup-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  }
+
+  .mockup-header {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--elevated);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background-color: var(--text-muted);
+    opacity: 0.5;
+  }
+
+  .mockup-url {
+    margin-left: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .mockup-body {
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+
+  .mockup-stat {
+    background-color: var(--elevated);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.875rem;
+  }
+
+  .stat-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+    color: var(--text);
+  }
+
+  .mockup-list {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .mockup-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 0.85rem;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background-color: rgba(59, 130, 246, 0.16);
+    color: var(--accent);
+  }
+
+  @media (min-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+    }
+  }
+</style>

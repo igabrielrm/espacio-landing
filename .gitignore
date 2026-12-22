@@ -1,0 +1,18 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Local documents and binaries
+*.docx
+*.pdf
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

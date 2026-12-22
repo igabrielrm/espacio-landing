@@ -1,0 +1,84 @@
+---
+const footerLinks = [
+  { label: "About", href: "#acerca" },
+  { label: "Problem", href: "#problematica" },
+  { label: "Features", href: "#caracteristicas" },
+  { label: "Tech Stack", href: "#tecnologias" },
+  { label: "Team", href: "#equipo" },
+];
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>ESPACIO</strong>
+      <p>
+        Universidad Central del Ecuador — Faculty of Engineering and Applied
+        Sciences. Web Programming (SI7-001), Group 5.
+      </p>
+    </div>
+
+    <nav aria-label="Footer navigation">
+      <ul class="footer-links">
+        {
+          footerLinks.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <p class="footer-copy">
+      &copy; 2026 ESPACIO — Group 5. Quito, Ecuador.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background-color: var(--surface);
+    padding-block: 2.5rem;
+    margin-top: 2rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .footer-brand strong {
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-brand p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 0.35rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  .footer-links a {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .footer-links a:hover {
+    color: var(--text);
+  }
+
+  .footer-copy {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+</style>
