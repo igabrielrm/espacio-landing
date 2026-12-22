@@ -64,7 +64,7 @@ Each member works on a dedicated feature branch (`feat/<member>-<section>`) and 
 | Member | Code Ownership | Report Ownership |
 | :--- | :--- | :--- |
 | **Ioshua Gabriel Rosero Montaño** | Base Astro scaffold, `BaseLayout.astro`, `global.css`, `Header.astro`, `Hero.astro`, `Footer.astro`, `index.astro`, `README.md` | Cover, Members, Intro, Objectives, Section 4.1, Distribution, Partial Conclusions/Recs, Refs 4.1 |
-| **Sebastián Ismael Escuntar Magno** | `#acerca`, `#problematica`, `#propuesta-valor` | Sections 4.2, 7 (Architecture), 8 (Components) |
-| **Brayann Rodrigo Sango Pilapaña** | UI integration, interactive island (`client:*`), `#caracteristicas`, `#beneficios` | Sections 4.3, 9 (Evidences), 8 (Island) |
-| **Jhostin Anderson Molina Panchi** | `#tecnologias`, `#demostracion` (`astro:assets`), `#equipo`, `#cta` | Section 4.4 Block A, Section 6 (Landing), Section 16 (Appendices) |
+| **Sebastián Ismael Escuntar Magno** | `#about`, `#problem`, `#value-proposition` | Sections 4.2, 7 (Architecture), 8 (Components) |
+| **Brayann Rodrigo Sango Pilapaña** | UI integration, interactive island (`client:*`), `#features`, `#benefits` | Sections 4.3, 9 (Evidences), 8 (Island) |
+| **Jhostin Anderson Molina Panchi** | `#technologies`, `#demo` (`astro:assets`), `#team`, `#cta` | Section 4.4 Block A, Section 6 (Landing), Section 16 (Appendices) |
 | **Fernando Santiago Lincango Callatasig** | Lighthouse >= 90/100 audit, public deployment, final URL in `README.md` | Section 4.4 Block B, Section 10 (Lighthouse), Section 11 (Deployment), Final Assembly |
