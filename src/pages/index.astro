@@ -2,6 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
+import AboutSection from "../components/AboutSection.astro";
+import ProblemSection from "../components/ProblemSection.astro";
+import ValuePropositionSection from "../components/ValuePropositionSection.astro";
 import FeaturesSection from "../components/FeaturesSection.astro";
 import BenefitsSection from "../components/BenefitsSection.astro";
 import Technologies from "../components/Technologies.astro";
@@ -27,32 +30,11 @@ import Footer from "../components/Footer.astro";
     secondaryCtaHref="#technologies"
   />
 
-  <section id="about" class="section">
-    <div class="container">
-      <div class="section-placeholder">
-        <h2>About ESPACIO</h2>
-        <p>[PENDING: Sebastián Ismael Escuntar Magno — Project overview section]</p>
-      </div>
-    </div>
-  </section>
+  <AboutSection />
 
-  <section id="problem" class="section">
-    <div class="container">
-      <div class="section-placeholder">
-        <h2>Problem Statement</h2>
-        <p>[PENDING: Sebastián Ismael Escuntar Magno — Problem statement section]</p>
-      </div>
-    </div>
-  </section>
+  <ProblemSection />
 
-  <section id="value-proposition" class="section">
-    <div class="container">
-      <div class="section-placeholder">
-        <h2>Value Proposition</h2>
-        <p>[PENDING: Sebastián Ismael Escuntar Magno — Value proposition section]</p>
-      </div>
-    </div>
-  </section>
+  <ValuePropositionSection />
 
   <FeaturesSection />
 
