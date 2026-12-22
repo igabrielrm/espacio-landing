@@ -1,0 +1,232 @@
+---
+const roleBenefits = [
+  {
+    audience: "For Space Seekers",
+    headline: "Book the right room in seconds",
+    summary:
+      "Eliminate manual email chains and spreadsheets with transparent schedules, clear capacity metadata, and instant confirmation.",
+    points: [
+      "Real-time slot availability prevents double-booking surprises.",
+      "Filter by capacity, building wing, and technical equipment.",
+      "Predictable pricing with optional add-ons calculated upfront.",
+    ],
+  },
+  {
+    audience: "For Space Administrators",
+    headline: "Maximize occupancy without manual overhead",
+    summary:
+      "Centralize room inventory, enforce booking policies, and keep utilization metrics accessible across teams and departments.",
+    points: [
+      "Unified catalog for auditoriums, coworking hubs, and labs.",
+      "Automated conflict detection backed by transactional APIs.",
+      "Role-based access control to delegate venue approvals safely.",
+    ],
+  },
+];
+
+const architecturePillars = [
+  {
+    metric: "0 KB JS",
+    title: "Static-First Delivery",
+    detail:
+      "Content sections ship as pure HTML and CSS, hydrating only interactive islands when visible.",
+  },
+  {
+    metric: "Java 21",
+    title: "Resilient Core Services",
+    detail:
+      "Spring Boot REST services handle authentication, scheduling rules, and transactional integrity.",
+  },
+  {
+    metric: "AWS Cloud",
+    title: "Scalable Infrastructure",
+    detail:
+      "Amazon S3, EC2, ALB, and polyglot databases orchestrated with Docker Compose for high availability.",
+  },
+];
+---
+
+<section id="benefits" class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Measurable Value</p>
+      <h2>Platform Benefits</h2>
+      <p class="section-subtitle">
+        Designed for speed on the frontend and reliability in the cloud, ESPACIO turns
+        fragmented room scheduling into a streamlined operational workflow.
+      </p>
+    </div>
+
+    <div class="benefits-grid">
+      {
+        roleBenefits.map((group) => (
+          <article class="benefit-card">
+            <span class="benefit-badge">{group.audience}</span>
+            <h3>{group.headline}</h3>
+            <p class="benefit-summary">{group.summary}</p>
+            <ul class="benefit-list">
+              {group.points.map((point) => (
+                <li>
+                  <svg
+                    class="check-icon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="pillars-grid" aria-label="Architectural advantages">
+      {
+        architecturePillars.map((pillar) => (
+          <article class="pillar-card">
+            <span class="pillar-metric">{pillar.metric}</span>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.detail}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-header {
+    max-width: 62ch;
+    margin-bottom: 2.25rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header h2 {
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .section-subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+
+  .benefits-grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .benefit-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .benefit-badge {
+    align-self: flex-start;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.24rem 0.7rem;
+    border-radius: 999px;
+    background-color: rgba(59, 130, 246, 0.16);
+    color: #93c5fd;
+  }
+
+  .benefit-card h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .benefit-summary {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .benefit-list {
+    list-style: none;
+    display: grid;
+    gap: 0.7rem;
+    margin-top: 0.25rem;
+  }
+
+  .benefit-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  .check-icon {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    color: #6ee7b7;
+  }
+
+  .pillars-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .pillar-card {
+    background-color: var(--elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+  }
+
+  .pillar-metric {
+    display: inline-block;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #93c5fd;
+    margin-bottom: 0.35rem;
+  }
+
+  .pillar-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+
+  .pillar-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 768px) {
+    .benefits-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pillars-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
