@@ -1,0 +1,174 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import SectionHeader from "./SectionHeader.astro";
+import catalogImg from "../assets/demo-catalog.jpg";
+import bookingImg from "../assets/demo-booking.jpg";
+import architectureImg from "../assets/demo-architecture.jpg";
+
+export interface ShowcaseItem {
+  badge: string;
+  title: string;
+  caption: string;
+  image: ImageMetadata;
+  alt: string;
+  featured?: boolean;
+}
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  items?: ShowcaseItem[];
+}
+
+const defaultItems: ShowcaseItem[] = [
+  {
+    badge: "01 · Discovery",
+    title: "Space Catalog & Smart Filtering",
+    caption:
+      "Users browse auditoriums, coworking hubs, and innovation labs with live availability badges, capacity specs, and hourly pricing.",
+    image: catalogImg,
+    alt: "ESPACIO Space Catalog interface showing Auditorio Central, Coworking Hub, and Innovation Lab cards with availability status and hourly rates",
+    featured: true,
+  },
+  {
+    badge: "02 · Scheduling",
+    title: "Weekly Availability & Instant Booking",
+    caption:
+      "Split-view reservation workflow with conflict-free time slots, equipment details, and one-click confirmation.",
+    image: bookingImg,
+    alt: "ESPACIO Weekly Schedule and Booking Summary interface highlighting a selected Thursday time slot for Boardroom Alpha",
+  },
+  {
+    badge: "03 · Infrastructure",
+    title: "Cloud-Native Topology & Health",
+    caption:
+      "End-to-end architecture connecting Amazon S3 static delivery to AWS ALB, EC2 Docker Compose, Java 21 / Spring Boot, and polyglot databases.",
+    image: architectureImg,
+    alt: "ESPACIO cloud architecture observability dashboard illustrating Amazon S3, AWS ALB and VPC, EC2 with Docker Compose, Java 21 Spring Boot API, and polyglot databases",
+  },
+];
+
+const {
+  eyebrow = "Platform Showcase",
+  title = "Inside the ESPACIO experience",
+  description = "High-resolution interface previews optimized at build time with astro:assets to guarantee crisp visuals, automatic WebP conversion, and zero layout shift.",
+  items = defaultItems,
+} = Astro.props;
+---
+
+<section id="demo" class="section">
+  <div class="container">
+    <SectionHeader eyebrow={eyebrow} title={title} description={description} />
+
+    <div class="demo-grid">
+      {
+        items.map((item) => (
+          <figure class:list={["demo-card", { "is-featured": item.featured }]}>
+            <div class="demo-media">
+              <Image
+                src={item.image}
+                alt={item.alt}
+                widths={item.featured ? [640, 960, 1280] : [480, 760]}
+                sizes={
+                  item.featured
+                    ? "(max-width: 767px) 100vw, 1120px"
+                    : "(max-width: 767px) 100vw, 540px"
+                }
+                format="webp"
+                quality={85}
+                loading="lazy"
+                decoding="async"
+                class="demo-image"
+              />
+            </div>
+            <figcaption class="demo-caption">
+              <span class="demo-badge">{item.badge}</span>
+              <h3>{item.title}</h3>
+              <p>{item.caption}</p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .demo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .demo-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .demo-card:hover {
+    border-color: rgba(59, 130, 246, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .demo-media {
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .demo-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .demo-caption {
+    padding: 1.35rem 1.5rem;
+  }
+
+  .demo-badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+  }
+
+  .demo-caption h3 {
+    font-size: 1.15rem;
+    line-height: 1.3;
+    margin-bottom: 0.45rem;
+  }
+
+  .demo-caption p {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+  }
+
+  @media (min-width: 768px) {
+    .demo-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .demo-card.is-featured {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-card {
+      transition: none;
+    }
+  }
+</style>
