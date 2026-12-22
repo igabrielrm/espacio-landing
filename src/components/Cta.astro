@@ -1,0 +1,144 @@
+---
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  primaryCtaLabel?: string;
+  primaryCtaHref?: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaHref?: string;
+}
+
+const {
+  eyebrow = "Start with ESPACIO",
+  title = "Modernize space discovery and reservation workflows today",
+  description = "Deploy a static-first interface paired with Java 21, Spring Boot, polyglot persistence, and AWS orchestration for reliable space management at scale.",
+  primaryCtaLabel = "Explore Platform Showcase",
+  primaryCtaHref = "#demo",
+  secondaryCtaLabel = "View Repository on GitHub",
+  secondaryCtaHref = "https://github.com/igabrielrm/espacio-landing",
+} = Astro.props;
+---
+
+<section id="cta" class="section">
+  <div class="container">
+    <div class="cta-banner">
+      <div class="cta-content">
+        {eyebrow && <p class="cta-eyebrow">{eyebrow}</p>}
+        <h2>{title}</h2>
+        <p class="cta-description">{description}</p>
+
+        <div class="cta-actions">
+          <a class="btn btn-primary" href={primaryCtaHref}>
+            {primaryCtaLabel}
+          </a>
+          <a
+            class="btn btn-secondary"
+            href={secondaryCtaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {secondaryCtaLabel}
+          </a>
+        </div>
+
+        <slot />
+      </div>
+
+      <ul class="cta-metrics" aria-label="ESPACIO architecture highlights">
+        <li>
+          <strong>Zero-JS</strong>
+          <span>HTML-first Astro delivery</span>
+        </li>
+        <li>
+          <strong>Java 21</strong>
+          <span>Spring Boot domain API</span>
+        </li>
+        <li>
+          <strong>AWS Cloud</strong>
+          <span>S3, EC2, ALB &amp; Docker Compose</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-banner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+    padding: 2.25rem;
+    background: linear-gradient(
+      145deg,
+      rgba(23, 35, 59, 0.95),
+      rgba(17, 27, 46, 0.98)
+    );
+    border: 1px solid rgba(59, 130, 246, 0.32);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  }
+
+  .cta-eyebrow {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.65rem;
+  }
+
+  .cta-content h2 {
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem;
+    max-width: 24ch;
+  }
+
+  .cta-description {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 54ch;
+    margin-bottom: 1.65rem;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+  }
+
+  .cta-metrics {
+    list-style: none;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .cta-metrics li {
+    padding: 1rem 1.15rem;
+    background-color: rgba(11, 17, 32, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+  }
+
+  .cta-metrics strong {
+    display: block;
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-bottom: 0.15rem;
+  }
+
+  .cta-metrics span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 900px) {
+    .cta-banner {
+      grid-template-columns: 1.35fr 0.65fr;
+      padding: 3rem;
+    }
+  }
+</style>

@@ -2,6 +2,10 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
+import Technologies from "../components/Technologies.astro";
+import Demo from "../components/Demo.astro";
+import Team from "../components/Team.astro";
+import Cta from "../components/Cta.astro";
 import Footer from "../components/Footer.astro";
 ---
 
@@ -69,44 +73,13 @@ import Footer from "../components/Footer.astro";
     </div>
   </section>
 
-  <section id="technologies" class="section">
-    <div class="container">
-      <div class="section-placeholder">
-        <h2>Technologies</h2>
-        <p>[PENDING: Jhostin Anderson Molina Panchi — Technology stack section]</p>
-      </div>
-    </div>
-  </section>
+  <Technologies />
 
-  <section id="demo" class="section">
-    <div class="container">
-      <div class="section-placeholder">
-        <h2>Platform Showcase</h2>
-        <p>
-          [PENDING: Jhostin Anderson Molina Panchi — Visual showcase using
-          astro:assets]
-        </p>
-      </div>
-    </div>
-  </section>
+  <Demo />
 
-  <section id="team" class="section">
-    <div class="container">
-      <div class="section-placeholder">
-        <h2>Development Team</h2>
-        <p>[PENDING: Jhostin Anderson Molina Panchi — Group 5 team section]</p>
-      </div>
-    </div>
-  </section>
+  <Team />
 
-  <section id="cta" class="section">
-    <div class="container">
-      <div class="section-placeholder">
-        <h2>Ready to Get Started?</h2>
-        <p>[PENDING: Jhostin Anderson Molina Panchi — Call-to-action section]</p>
-      </div>
-    </div>
-  </section>
+  <Cta />
 
   <Footer slot="footer" />
 </BaseLayout>
