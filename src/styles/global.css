@@ -5,7 +5,9 @@
   --text: #f1f5f9;
   --text-muted: #94a3b8;
   --accent: #3b82f6;
-  --accent-hover: #2563eb;
+  --accent-solid: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-text: #93c5fd;
   --border: rgba(148, 163, 184, 0.16);
   --radius: 0.75rem;
   --max-width: 72rem;
@@ -59,7 +61,7 @@ a {
   left: 1rem;
   z-index: 100;
   padding: 0.625rem 1rem;
-  background-color: var(--accent);
+  background-color: var(--accent-solid);
   color: #ffffff;
   font-weight: 600;
   border-radius: 0.5rem;
@@ -99,7 +101,7 @@ a {
 }
 
 .btn-primary {
-  background-color: var(--accent);
+  background-color: var(--accent-solid);
   color: #ffffff;
 }
 
