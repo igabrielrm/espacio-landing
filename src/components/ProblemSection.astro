@@ -1,0 +1,91 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import InfoCard from "./InfoCard.astro";
+
+export interface ProblemItem {
+  eyebrow: string;
+  title: string;
+  description: string;
+  impact: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  problems?: ProblemItem[];
+}
+
+const defaultProblems: ProblemItem[] = [
+  {
+    eyebrow: "Fragmentation",
+    title: "Scattered Spreadsheets & Emails",
+    description:
+      "Venue schedules live in disconnected spreadsheets, chat threads, and manual forms, making it hard to verify real-time room status.",
+    impact: "High administrative overhead",
+  },
+  {
+    eyebrow: "Conflicts",
+    title: "Frequent Double-Bookings",
+    description:
+      "Without transactional locking or automated conflict checks, two teams often reserve the same room for overlapping time slots.",
+    impact: "Disrupted events and classes",
+  },
+  {
+    eyebrow: "Visibility",
+    title: "Opaque Availability & Pricing",
+    description:
+      "Seekers waste time requesting quotes and checking whether projectors, seating capacity, or accessibility features are included.",
+    impact: "Slow booking conversion",
+  },
+  {
+    eyebrow: "Scalability",
+    title: "Unreliable Legacy Portals",
+    description:
+      "Heavy client-side portals load slowly on mobile networks and lack cloud isolation when peak registration traffic hits.",
+    impact: "Poor user experience",
+  },
+];
+
+const {
+  eyebrow = "The Problem",
+  title = "Why manual space scheduling breaks down at scale",
+  description = "Managing shared physical spaces without a dedicated transactional platform creates bottlenecks for both administrators and end users.",
+  problems = defaultProblems,
+} = Astro.props;
+---
+
+<section id="problem" class="section">
+  <div class="container">
+    <SectionHeader eyebrow={eyebrow} title={title} description={description} />
+
+    <div class="problem-grid">
+      {
+        problems.map((problem) => (
+          <InfoCard
+            eyebrow={problem.eyebrow}
+            title={problem.title}
+            description={problem.description}
+            tone="warning"
+          >
+            <span slot="footer">Impact: {problem.impact}</span>
+          </InfoCard>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .problem-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

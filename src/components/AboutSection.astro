@@ -1,0 +1,97 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import InfoCard from "./InfoCard.astro";
+
+export interface AboutHighlight {
+  eyebrow: string;
+  title: string;
+  description: string;
+  footer: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  highlights?: AboutHighlight[];
+}
+
+const defaultHighlights: AboutHighlight[] = [
+  {
+    eyebrow: "Platform Core",
+    title: "Centralized Space Inventory",
+    description:
+      "Manage auditoriums, meeting rooms, coworking desks, and academic labs from a single structured catalog with verified capacity and equipment metadata.",
+    footer: "Unified catalog across campuses and venues",
+  },
+  {
+    eyebrow: "Static-First UI",
+    title: "Zero-JS Content Delivery",
+    description:
+      "Built with Astro's HTML-first architecture, informational pages ship as pre-rendered HTML and CSS for instant first paint and minimal bandwidth.",
+    footer: "Hydrates JavaScript only in interactive islands",
+  },
+  {
+    eyebrow: "Cloud Backend",
+    title: "Java 21 & AWS Resilience",
+    description:
+      "Transactional bookings, role-based access, and polyglot persistence run on Spring Boot inside Docker Compose orchestrated on AWS EC2, ALB, VPC, and S3.",
+    footer: "Production-grade reliability and security",
+  },
+];
+
+const {
+  eyebrow = "About ESPACIO",
+  title = "A unified platform for modern space management and rental",
+  description = "ESPACIO connects organizations, venue administrators, and users seeking physical spaces through a fast static frontend and a resilient cloud-native backend.",
+  highlights = defaultHighlights,
+} = Astro.props;
+---
+
+<section id="about" class="section">
+  <div class="container">
+    <SectionHeader eyebrow={eyebrow} title={title} description={description}>
+      <p class="about-context">
+        Designed for universities, coworking hubs, and enterprise facilities that need
+        transparent scheduling without operational friction.
+      </p>
+    </SectionHeader>
+
+    <div class="about-grid">
+      {
+        highlights.map((item) => (
+          <InfoCard
+            eyebrow={item.eyebrow}
+            title={item.title}
+            description={item.description}
+            tone="default"
+          >
+            <span slot="footer">{item.footer}</span>
+          </InfoCard>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-context {
+    margin-top: 0.75rem;
+    font-size: 0.94rem;
+    color: var(--text);
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--accent);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .about-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
